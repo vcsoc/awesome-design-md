@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="application-version" content="1.0.0">
+  <meta name="theme-color" content="#202720">
+  <title>Design Archive</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20 15A8.5 8.5 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M13 5h6v6m0-6-9 9m7-1v6H5V7h6"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 5h18v14H3V5Zm6 0v14"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  </svg>
+  <a class="skip-link" href="#design-title">Skip to preview</a>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <span class="brand-mark"><svg aria-hidden="true"><use href="#layers"/></svg></span>
+      <div><strong>Design Archive</strong><span class="micro">SYSTEMS LIBRARY</span></div>
+    </div>
+    <div class="sidebar-controls">
+      <label class="search-box">
+        <svg aria-hidden="true"><use href="#search-icon"/></svg>
+        <input id="search" type="search" placeholder="Find a design..." aria-label="Find a design" autocomplete="off">
+      </label>
+      <div class="list-heading micro"><span>DESIGN INDEX</span><span id="result-count" aria-live="polite"></span></div>
+    </div>
+    <nav class="design-nav" aria-label="Designs"><ul id="design-list"></ul><p id="no-matches" hidden>No matching designs.</p></nav>
+    <footer class="sidebar-footer micro"><span class="status-dot"></span> HISTORICAL COLLECTION</footer>
+  </aside>
+  <main class="workspace">
+    <header class="topbar">
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-controls="sidebar" aria-expanded="false"><svg aria-hidden="true"><use href="#menu"/></svg> Designs</button>
+      <p class="breadcrumb micro">COLLECTION <span aria-hidden="true">/</span> PREVIEW</p>
+      <div class="theme-picker" role="group" aria-label="Preview theme">
+        <button type="button" data-theme="light" aria-pressed="true"><svg aria-hidden="true"><use href="#sun"/></svg> Light</button>
+        <button type="button" data-theme="dark" aria-pressed="false"><svg aria-hidden="true"><use href="#moon"/></svg> Dark</button>
+      </div>
+    </header>
+    <section class="stage" aria-labelledby="design-title">
+      <div class="design-header">
+        <div>
+          <p class="eyebrow micro"><span class="status-dot"></span> DESIGN SYSTEM <span id="design-number"></span></p>
+          <h1 id="design-title" tabindex="-1">Design previews</h1>
+        </div>
+        <a id="open-preview" class="open-preview" target="_blank" rel="noopener" hidden>Open preview <svg aria-hidden="true"><use href="#external"/></svg><span class="sr-only"> in a new tab</span></a>
+      </div>
+      <div class="source-path" id="source-path" hidden>
+        <span class="micro">DESIGN.MD FILE PATH</span>
+        <code id="file-path"></code>
+        <button class="copy-button" id="copy-path" type="button" aria-label="Copy DESIGN.md file path" title="Copy file path"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+        <span class="copy-status micro" id="copy-status" role="status"></span>
+      </div>
+      <p id="load-error" role="alert" hidden></p>
+      <div class="preview-window" id="preview-window" data-theme="light">
+        <div class="window-bar micro"><span class="window-dots" aria-hidden="true"></span><span id="preview-label">LOCAL PREVIEW</span></div>
+        <iframe id="preview" title="Design preview" sandbox="" referrerpolicy="no-referrer"></iframe>
+        <noscript><p class="no-script">Enable JavaScript to use the dashboard.</p></noscript>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

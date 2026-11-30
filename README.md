@@ -216,13 +216,15 @@ Every file follows the [Stitch DESIGN.md format](https://stitch.withgoogle.com/d
 | 8 | Responsive Behavior | Breakpoints, touch targets, collapsing strategy |
 | 9 | Agent Prompt Guide | Quick color reference, ready-to-use prompts |
 
-Each site includes:
+Each site has a `design-md/<site>/DESIGN.md` design-system spec. The local dashboard also bundles 58 historical light/dark HTML preview pairs under `dashboard/previews/`.
 
-| File | Purpose |
-|------|---------|
-| `DESIGN.md` | The design system (what agents read) |
-| `preview.html` | Visual catalog showing color swatches, type scale, buttons, cards |
-| `preview-dark.html` | Same catalog with dark surfaces |
+### Browse previews locally
+
+From the repository root, run `python3 dashboard/serve.py` and open <http://127.0.0.1:8000/>. Use `--port 8080` if the default port is busy. No package installation or build is needed.
+
+Select a design from the searchable sidebar, switch its preview using **Light** or **Dark**, or click the copy icon next to **DESIGN.MD FILE PATH** above the preview. The path is absolute and points to the corresponding file in your local checkout. The dashboard is a local-only viewer and does not serve the `DESIGN.md` files themselves.
+
+The preview HTML is preserved from commit `ef729b2`; newer designs without a historical preview are not listed. Some previews reference external fonts or images.
 
 ### How to Use
 
